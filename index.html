@@ -65,13 +65,14 @@ h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mute
   <div id="chips"></div>
 </main>
 <script>
-const NAMES=["Nazim","Ally","Umar","Sarah","Sameen","Jinson","Taz","Greg","Nada","Shashi","Tessa","Vedant"];
+const NAMES=["Nazim","Ally","Umar","Sarah","Sameen","Jinson","Taz","Greg","Nada","Shashi","Tessa","Vedant","Salman","Samaa"];
+const OLD=NAMES.slice(0,12);
 const H=84,KEY="standup-slot-v1",FILL=30;
 const $=id=>document.getElementById(id);
 const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 let busy=false,sound=true,ac=null;
-const fresh=()=>({round:1,remaining:NAMES.slice(),last:null,hist:[]});
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.round==="number"&&Array.isArray(s.remaining)&&s.remaining.every(n=>NAMES.includes(n))&&Array.isArray(s.hist))return s}catch(e){}return fresh()}
+const fresh=()=>({round:1,remaining:NAMES.slice(),known:NAMES.slice(),last:null,hist:[]});
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.round==="number"&&Array.isArray(s.remaining)&&s.remaining.every(n=>NAMES.includes(n))&&Array.isArray(s.hist)){const known=s.known||OLD;NAMES.forEach(n=>{if(!known.includes(n)&&!s.remaining.includes(n))s.remaining.push(n)});s.known=NAMES.slice();return s}}catch(e){}return fresh()}
 let st=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function rnd(n){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(Math.random()*n)}}
